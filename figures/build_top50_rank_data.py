@@ -13,7 +13,7 @@ def ranks(edges):
     flows = flows.loc[flows["from_country"].ne(flows["to_country"])]
     graph = nx.from_pandas_edgelist(flows, "from_country", "to_country", "traj_count",
                                     create_using=nx.DiGraph)
-    scores = nx.pagerank(graph, weight="traj_count", alpha=0.85)
+    scores = nx.pagerank(graph, weight="traj_count", alpha=0.99)
     return pd.Series(scores, dtype=float).rank(ascending=False, method="min")
 
 
